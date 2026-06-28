@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 标题栏 -->
+  <div id="title-bar">
+    <span id="app-title">🍅 番茄钟</span>
+    <div id="title-actions">
+      <button id="btn-settings" class="title-btn" title="设置">⚙️</button>
+      <button id="btn-minimize" class="title-btn" title="最小化">─</button>
+      <button id="btn-close" class="title-btn close-btn" title="关闭到托盘">✕</button>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <div id="main-content">
+    <!-- 进度环 -->
+    <div id="timer-ring-container">
+      <svg id="timer-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="88" />
+        <circle class="ring-progress" cx="100" cy="100" r="88" />
+      </svg>
+      <div id="timer-display">
+        <span id="time-text">25:00</span>
+        <span id="phase-label">准备工作</span>
+      </div>
+    </div>
+
+    <!-- 完成计数 -->
+    <div id="session-counter">
+      <span id="counter-text">已完成 0 个番茄</span>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div id="controls">
+      <button id="btn-skip" class="ctrl-btn skip-btn" title="跳过">⏭</button>
+      <button id="btn-start" class="ctrl-btn start-btn" title="开始">▶</button>
+      <button id="btn-reset" class="ctrl-btn reset-btn" title="重置">↺</button>
+    </div>
+  </div>
+
+  <!-- 设置面板 (默认隐藏) -->
+  <div id="settings-overlay" class="hidden">
+    <div id="settings-panel">
+      <h3>⚙️ 设置</h3>
+
+      <div class="setting-row">
+        <label>工作时长 <span id="work-val">25</span> 分钟</label>
+        <input type="range" id="work-duration" min="5" max="60" value="25" step="1">
+      </div>
+
+      <div class="setting-row">
+        <label>休息时长 <span id="break-val">5</span> 分钟</label>
+        <input type="range" id="break-duration" min="1" max="30" value="5" step="1">
+      </div>
+
+      <div class="setting-row">
+        <label>长休息时长 <span id="longbreak-val">15</span> 分钟</label>
+        <input type="range" id="longbreak-duration" min="5" max="45" value="15" step="1">
+      </div>
+
+      <div class="setting-row">
+        <label>长休息间隔 <span id="interval-val">4</span> 个番茄后</label>
+        <input type="range" id="longbreak-interval" min="2" max="8" value="4" step="1">
+      </div>
+
+      <button id="btn-save-settings" class="save-btn">保存设置</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

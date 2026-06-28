@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国科学院金属研究所 — 先进科研成果</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #080d15;
+    color: #c8d6e5;
+    min-height: 100vh;
+  }
+
+  /* 科研网格背景 */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px; position: relative; z-index: 1; }
+
+  /* ====== 顶部导航 ====== */
+  .back-link {
+    display: inline-block; color: #5a9fd4; text-decoration: none;
+    font-size: 15px; margin-bottom: 20px; transition: color 0.2s;
+  }
+  .back-link:hover { color: #7eb8f4; }
+
+  /* ====== 头部 Hero ====== */
+  .hero {
+    text-align: center; padding: 60px 20px 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 56px;
+  }
+  .hero-badge {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, #b8860b 0%, #8b6914 40%, #6b4f10 100%);
+    margin: 0 auto 22px; display: flex; align-items: center; justify-content: center;
+    font-size: 38px; font-weight: 900; color: #f0d78c;
+    box-shadow: 0 0 60px rgba(184,134,11,0.3), inset 0 0 30px rgba(255,215,0,0.1);
+    position: relative;
+  }
+  /* 原子轨道装饰 */
+  .hero-badge::after {
+    content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%;
+    border: 1px dashed rgba(240,215,140,0.25);
+    animation: orbit 12s linear infinite;
+  }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+
+  .hero h1 {
+    font-size: 38px; color: #f0d78c; font-weight: 700;
+    letter-spacing: 6px; margin-bottom: 6px;
+  }
+  .hero .sub {
+    font-size: 15px; color: rgba(255,255,255,0.4);
+    letter-spacing: 3px; margin-bottom: 6px;
+  }
+  .hero .tagline {
+    font-size: 17px; color: #b8860b;
+    letter-spacing: 5px; font-weight: 500;
+  }
+
+  /* ====== 成果统计栏 ====== */
+  .stats {
+    display: flex; justify-content: center; gap: 48px;
+    margin-bottom: 56px; flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 48px; font-weight: 900;
+    background: linear-gradient(180deg, #f0d78c 0%, #b8860b 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    letter-spacing: 3px; margin-top: 2px;
+  }
+
+  /* ====== 章节标题 ====== */
+  .section-title {
+    font-size: 26px; color: #f0d78c; text-align: center;
+    letter-spacing: 8px; margin-bottom: 36px;
+    position: relative;
+  }
+  .section-title::after {
+    content: ''; display: block; width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, #b8860b, transparent);
+    margin: 14px auto 0;
+  }
+
+  /* ====== 成果卡片 ====== */
+  .achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 22px; margin-bottom: 60px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(184,134,11,0.35);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  /* 学术图片区域 */
+  .card-img {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+  }
+  .card-img .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(8,13,21,0.9) 100%);
+  }
+
+  /* 各成果图片背景 */
+  .img-nano   { background: radial-gradient(ellipse at 30% 50%, #1a3a5c 0%, #0a1628 70%); }
+  .img-alloy  { background: radial-gradient(ellipse at 70% 40%, #5c3a1a 0%, #0a1628 70%); }
+  .img-carbon { background: radial-gradient(ellipse at 50% 30%, #2a1a3c 0%, #0a1628 70%); }
+  .img-coat   { background: radial-gradient(ellipse at 40% 60%, #1a3c2a 0%, #0a1628 70%); }
+  .img-print  { background: radial-gradient(ellipse at 60% 50%, #3c2a1a 0%, #0a1628 70%); }
+  .img-glass  { background: radial-gradient(ellipse at 50% 50%, #1a2a3c 0%, #0a1628 70%); }
+
+  .card-body { padding: 22px 20px; }
+  .card-body h3 {
+    font-size: 20px; color: #f0d78c; margin-bottom: 6px;
+    letter-spacing: 2px;
+  }
+  .card-body .journal {
+    font-size: 12px; color: #b8860b; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .card-body p {
+    font-size: 14px; color: rgba(255,255,255,0.55);
+    line-height: 1.8; letter-spacing: 1px;
+  }
+  .card-body .tags {
+    margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px; padding: 4px 12px; border-radius: 20px;
+    background: rgba(184,134,11,0.12); color: #c9a84c;
+    letter-spacing: 1px;
+  }
+
+  /* ====== 底部 ====== */
+  .footer {
+    text-align: center; padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.3); font-size: 14px; line-height: 2;
+    letter-spacing: 1px;
+  }
+  .footer a { color: #b8860b; text-decoration: none; }
+
+  /* ====== SVG 科研插图 ====== */
+  .sci-svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="ustc.html" class="back-link">← 返回中国科学技术大学</a>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">IMR</div>
+    <h1>中国科学院金属研究所</h1>
+    <p class="sub">Institute of Metal Research · Chinese Academy of Sciences</p>
+    <p class="tagline">材料科学与工程 · 前沿突破</p>
+  </div>
+
+  <!-- 统计 -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">1953</div><div class="stat-label">建所年份</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">国家重点实验室</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">院士专家</div></div>
+    <div class="stat"><div class="stat-num">N·S</div><div class="stat-label">顶刊发文</div></div>
+  </div>
+
+  <!-- 科研成果 -->
+  <p class="section-title">🔬 近年重大科研成果</p>
+
+  <div class="achievements">
+
+    <!-- 1. 纳米孪晶铜 -->
+    <div class="card">
+      <div class="card-img img-nano">
+        <!-- 晶体结构 SVG -->
+        <svg class="sci-svg" viewBox="0 0 320 200">
+          <defs>
+            <pattern id="hex" width="28" height="48" patternUnits="userSpaceOnUse">
+              <polygon points="14,0 28,8 28,24 14,32 0,24 0,8" fill="none" stroke="rgba(100,180,255,0.25)" stroke-width="0.8"/>
+              <circle cx="14" cy="16" r="2.5" fill="rgba(100,180,255,0.5)"/>
+            </pattern>
+            <pattern id="twin" width="40" height="6" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="40" y2="6" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="200" fill="url(#hex)"/>
+          <rect width="320" height="200" fill="url(#twin)"/>
+          <line x1="0" y1="100" x2="320" y2="100" stroke="rgba(100,200,255,0.3)" stroke-width="1" stroke-dasharray="6,3"/>
+          <text x="160" y="110" text-anchor="middle" fill="rgba(100,200,255,0.5)" font-size="12" font-style="italic">Twin Boundary</text>
+        </svg>
+        <div class="overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>纳米孪晶铜</h3>
+        <p class="journal">Science · 2013 / Nature · 2018</p>
+        <p>突破强度-导电性倒置关系，制备出兼具超高强度与高导电性的纳米孪晶铜，为集成电路互连材料带来革命性方案。</p>
+        <div class="tags">
+          <span class="tag">纳米材料</span><span class="tag">集成电路</span><span class="tag">高导电</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 钛合金 -->
+    <div class="card">
+      <div class="card-img img-alloy">
+        <svg class="sci-svg" viewBox="0 0 320 200">
+          <defs>
+            <radialGradient id="grain1" cx="35%" cy="40%"><stop offset="0%" stop-color="rgba(255,180,60,0.05)"/><stop offset="100%" stop-color="rgba(255,180,60,0)"/></radialGradient>
+            <radialGradient id="grain2" cx="65%" cy="55%"><stop offset="0%" stop-color="rgba(255,140,40,0.06)"/><stop offset="100%" stop-color="rgba(255,140,40,0)"/></radialGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#grain1)"/>
+          <rect width="320" height="200" fill="url(#grain2)"/>
+          <!-- 晶粒边界 -->
+          <polygon points="40,30 120,35 110,110 170,100 200,170 60,165 30,90" fill="none" stroke="rgba(255,180,60,0.35)" stroke-width="1.2"/>
+          <polygon points="180,20 280,25 290,80 260,140 190,130" fill="none" stroke="rgba(255,180,60,0.3)" stroke-width="1"/>
+          <polygon points="10,120 70,90 150,130 120,190 20,185" fill="none" stroke="rgba(255,180,60,0.25)" stroke-width="0.8"/>
+          <circle cx="140" cy="55" r="3" fill="rgba(255,200,80,0.5)"/>
+          <circle cx="210" cy="100" r="2" fill="rgba(255,200,80,0.4)"/>
+          <circle cx="80" cy="140" r="2.5" fill="rgba(255,200,80,0.45)"/>
+        </svg>
+        <div class="overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>高强钛合金设计</h3>
+        <p class="journal">Nature Materials · 2020 / Acta Materialia</p>
+        <p>基于多组元短程有序效应设计出新一代高强高韧钛合金，应用于航空发动机关键部件，推动航空材料自主可控。</p>
+        <div class="tags">
+          <span class="tag">航空材料</span><span class="tag">钛合金</span><span class="tag">高温结构</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 碳纤维复材 -->
+    <div class="card">
+      <div class="card-img img-carbon">
+        <svg class="sci-svg" viewBox="0 0 320 200">
+          <defs>
+            <pattern id="fiber" width="6" height="200" patternUnits="userSpaceOnUse">
+              <line x1="3" y1="0" x2="3" y2="200" stroke="rgba(180,140,255,0.15)" stroke-width="2"/>
+              <line x1="3" y1="0" x2="3.5" y2="200" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <!-- 编织碳纤维 -->
+          <rect width="320" height="200" fill="url(#fiber)" transform="skewX(-8)"/>
+          <line x1="0" y1="60" x2="320" y2="50" stroke="rgba(180,140,255,0.2)" stroke-width="1.5"/>
+          <line x1="0" y1="100" x2="320" y2="90" stroke="rgba(180,140,255,0.2)" stroke-width="1.5"/>
+          <line x1="0" y1="140" x2="320" y2="130" stroke="rgba(180,140,255,0.2)" stroke-width="1.5"/>
+          <!-- 亮点 -->
+          <circle cx="160" cy="70" r="30" fill="rgba(200,170,255,0.08)"/>
+          <circle cx="160" cy="70" r="12" fill="rgba(200,170,255,0.12)"/>
+        </svg>
+        <div class="overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>碳纤维增强复合材料</h3>
+        <p class="journal">Composites Science & Technology</p>
+        <p>开发新型界面改性技术，大幅提升碳纤维/树脂界面结合强度，在航天结构件轻量化中实现工程化应用。</p>
+        <div class="tags">
+          <span class="tag">碳纤维</span><span class="tag">复合材料</span><span class="tag">航天轻量化</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 防腐涂层 -->
+    <div class="card">
+      <div class="card-img img-coat">
+        <svg class="sci-svg" viewBox="0 0 320 200">
+          <!-- 涂层截面 -->
+          <rect x="0" y="120" width="320" height="80" fill="rgba(80,120,90,0.15)"/>
+          <!-- 层状结构 -->
+          <rect x="0" y="60" width="320" height="18" fill="rgba(100,200,150,0.12)" rx="0"/>
+          <rect x="0" y="82" width="320" height="10" fill="rgba(80,180,130,0.08)" rx="0"/>
+          <rect x="0" y="96" width="320" height="6" fill="rgba(120,220,170,0.06)" rx="0"/>
+          <!-- 保护盾 -->
+          <path d="M160,20 L220,40 L240,85 L200,130 L160,145 L120,130 L80,85 L100,40 Z" fill="none" stroke="rgba(100,200,150,0.3)" stroke-width="1" stroke-dasharray="8,4"/>
+          <!-- 腐蚀离子 -->
+          <circle cx="180" cy="110" r="2" fill="rgba(255,100,80,0.4)"/>
+          <circle cx="200" cy="125" r="1.5" fill="rgba(255,100,80,0.35)"/>
+          <circle cx="140" cy="118" r="1.8" fill="rgba(255,100,80,0.3)"/>
+          <text x="70" y="105" fill="rgba(100,200,150,0.4)" font-size="10">SHIELD</text>
+        </svg>
+        <div class="overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>智能防腐涂层体系</h3>
+        <p class="journal">Corrosion Science · 2021–2024</p>
+        <p>提出自修复微胶囊涂层设计新原理，实现腐蚀损伤的自主感知与修复，已应用于跨海大桥和海洋工程装备。</p>
+        <div class="tags">
+          <span class="tag">防腐涂层</span><span class="tag">自修复</span><span class="tag">海洋工程</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 增材制造 -->
+    <div class="card">
+      <div class="card-img img-print">
+        <svg class="sci-svg" viewBox="0 0 320 200">
+          <!-- 3D打印熔池 -->
+          <ellipse cx="160" cy="120" rx="100" ry="30" fill="rgba(255,150,60,0.08)"/>
+          <ellipse cx="160" cy="120" rx="60" ry="18" fill="rgba(255,180,80,0.12)"/>
+          <!-- 激光扫描线 -->
+          <line x1="30" y1="40" x2="150" y2="100" stroke="rgba(255,200,100,0.2)" stroke-width="0.8"/>
+          <line x1="150" y1="100" x2="290" y2="60" stroke="rgba(255,200,100,0.2)" stroke-width="0.8"/>
+          <line x1="290" y1="60" x2="160" y2="140" stroke="rgba(255,200,100,0.15)" stroke-width="0.8"/>
+          <!-- 粉末颗粒 -->
+          <circle cx="60" cy="90" r="1.5" fill="rgba(255,200,150,0.3)"/>
+          <circle cx="100" cy="60" r="1.2" fill="rgba(255,200,150,0.25)"/>
+          <circle cx="220" cy="50" r="1.8" fill="rgba(255,200,150,0.3)"/>
+          <circle cx="250" cy="80" r="1.3" fill="rgba(255,200,150,0.2)"/>
+          <circle cx="180" cy="45" r="1.5" fill="rgba(255,200,150,0.28)"/>
+          <!-- 熔池区域 -->
+          <radialGradient id="melt"><stop offset="0%" stop-color="rgba(255,255,255,0.25)"/><stop offset="100%" stop-color="rgba(255,150,50,0)"/></radialGradient>
+          <circle cx="160" cy="120" r="6" fill="url(#melt)"/>
+        </svg>
+        <div class="overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>金属增材制造技术</h3>
+        <p class="journal">Additive Manufacturing · 2022–2024</p>
+        <p>攻克高强铝合金激光选区熔化缺陷控制难题，建立"材料-工艺-性能"一体化调控方法，实现航空复杂构件整体打印。</p>
+        <div class="tags">
+          <span class="tag">3D打印</span><span class="tag">铝合金</span><span class="tag">航空构件</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 非晶合金 -->
+    <div class="card">
+      <div class="card-img img-glass">
+        <svg class="sci-svg" viewBox="0 0 320 200">
+          <!-- 非晶结构 — 混乱但有序 -->
+          <defs>
+            <filter id="blur1"><feGaussianBlur stdDeviation="8"/></filter>
+          </defs>
+          <!-- 原子团簇 -->
+          <circle cx="120" cy="80" r="35" fill="rgba(150,180,255,0.04)" filter="url(#blur1)"/>
+          <circle cx="180" cy="110" r="30" fill="rgba(150,180,255,0.04)" filter="url(#blur1)"/>
+          <circle cx="90" cy="140" r="28" fill="rgba(150,180,255,0.03)" filter="url(#blur1)"/>
+          <!-- 无序散布原子 -->
+          <circle cx="60" cy="50" r="3" fill="rgba(160,190,255,0.5)"/>
+          <circle cx="95" cy="40" r="2.5" fill="rgba(160,190,255,0.4)"/>
+          <circle cx="140" cy="55" r="3.2" fill="rgba(160,190,255,0.45)"/>
+          <circle cx="170" cy="35" r="2.8" fill="rgba(160,190,255,0.4)"/>
+          <circle cx="80" cy="80" r="2" fill="rgba(160,190,255,0.35)"/>
+          <circle cx="130" cy="90" r="3.5" fill="rgba(160,190,255,0.5)"/>
+          <circle cx="190" cy="70" r="2.2" fill="rgba(160,190,255,0.4)"/>
+          <circle cx="155" cy="120" r="3" fill="rgba(160,190,255,0.45)"/>
+          <circle cx="110" cy="140" r="2.5" fill="rgba(160,190,255,0.4)"/>
+          <circle cx="200" cy="130" r="2" fill="rgba(160,190,255,0.35)"/>
+          <circle cx="70" cy="160" r="2.8" fill="rgba(160,190,255,0.4)"/>
+          <text x="160" y="175" text-anchor="middle" fill="rgba(160,190,255,0.35)" font-size="11" font-style="italic">Amorphous Structure</text>
+        </svg>
+        <div class="overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>块体非晶合金</h3>
+        <p class="journal">Materials Today · 2019 / Advanced Materials</p>
+        <p>发现新型大尺寸非晶形成能力的合金体系，揭示非晶态原子排布规律，为金属玻璃在精密器械和航天领域的应用奠定基础。</p>
+        <div class="tags">
+          <span class="tag">非晶合金</span><span class="tag">金属玻璃</span><span class="tag">亚稳态</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    中国科学院金属研究所 · 辽宁沈阳<br>
+    Institute of Metal Research, Chinese Academy of Sciences<br>
+    <a href="https://www.imr.cas.cn" target="_blank">www.imr.cas.cn</a> &nbsp;|&nbsp;
+    <a href="ustc.html">中国科学技术大学材料科学与工程学院</a>
+  </div>
+</div>
+
+</body>
+</html>
